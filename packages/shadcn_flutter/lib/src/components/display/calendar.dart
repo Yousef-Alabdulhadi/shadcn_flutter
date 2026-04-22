@@ -83,9 +83,9 @@ enum DateState {
 
 /// Callback function type for determining the state of calendar dates.
 ///
-/// Takes a [DateTime] and returns a [DateState] to control whether
+/// Takes a [DateTime] and [CalendarViewType] and returns a [DateState] to control whether
 /// that date should be enabled or disabled for user interaction.
-typedef DateStateBuilder = DateState Function(DateTime date);
+typedef DateStateBuilder = DateState Function(DateTime date, CalendarViewType? viewType);
 
 /// Selection modes available for calendar components.
 ///
@@ -1350,7 +1350,7 @@ class _CalendarState extends State<Calendar> {
           onTap: () {
             _handleTap(date);
           },
-          state: widget.stateBuilder?.call(date) ?? DateState.enabled,
+          state: widget.stateBuilder?.call(date, _viewType) ?? DateState.enabled,
           child: Text('${date.day}'),
         );
         if (item.fromAnotherMonth) {
@@ -1441,7 +1441,7 @@ class MonthCalendar extends StatelessWidget {
             onChanged(value.copyWith(month: () => i));
           },
           width: theme.scaling * 56,
-          state: stateBuilder?.call(date) ?? DateState.enabled,
+          state: stateBuilder?.call(date, CalendarViewType.month) ?? DateState.enabled,
           child: Text(localizations.getAbbreviatedMonth(i)),
         ),
       );
