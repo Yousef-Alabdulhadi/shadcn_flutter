@@ -1134,7 +1134,7 @@ extension CalendarDateTime on DateTime {
 ///   selectionMode: CalendarSelectionMode.range,
 ///   value: CalendarValue.range(startDate, endDate),
 ///   onChanged: (value) => setState(() => selectedDates = value),
-///   stateBuilder: (date) => date.isBefore(DateTime.now())
+///   stateBuilder: (date, viewType) => date.isBefore(DateTime.now())
 ///     ? DateState.disabled
 ///     : DateState.enabled,
 /// )
@@ -1191,7 +1191,7 @@ class Calendar extends StatefulWidget implements Styleable<CalendarTheme> {
   ///   view: CalendarView(2024, 3), // March 2024
   ///   selectionMode: CalendarSelectionMode.single,
   ///   onChanged: (value) => print('Selected: ${value?.toString()}'),
-  ///   stateBuilder: (date) => date.weekday == DateTime.sunday
+  ///   stateBuilder: (date, viewType) => date.weekday == DateTime.sunday
   ///     ? DateState.disabled
   ///     : DateState.enabled,
   /// )

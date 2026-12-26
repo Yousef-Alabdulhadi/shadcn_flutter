@@ -374,7 +374,7 @@ final _dateTimeInput = ComponentImplementation(
     final datePicker = shad.DatePicker(
       value: value,
       placeholder: placeholder,
-      stateBuilder: (date) {
+      stateBuilder: (date, viewType) {
         if ((min != null && date.isBefore(min)) ||
             (max != null && date.isAfter(max))) {
           return shad.DateState.disabled;

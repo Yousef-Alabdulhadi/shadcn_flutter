@@ -21,7 +21,7 @@ class PopoverTile extends StatelessWidget implements IComponentPage {
           children: [
             DatePicker(
               value: DateTime.now(),
-              stateBuilder: (date) {
+              stateBuilder: (date, viewType) {
                 if (date.isAfter(DateTime.now())) {
                   return DateState.disabled;
                 }

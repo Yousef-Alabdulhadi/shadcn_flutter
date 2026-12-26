@@ -242,7 +242,7 @@ void main() {
           child: Calendar(
             view: CalendarView(2024, 3),
             selectionMode: CalendarSelectionMode.single,
-            stateBuilder: (date) {
+            stateBuilder: (date, viewType) {
               if (date.weekday == DateTime.sunday) {
                 return DateState.disabled;
               }

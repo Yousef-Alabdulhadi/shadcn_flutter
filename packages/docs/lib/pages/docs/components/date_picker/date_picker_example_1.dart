@@ -22,7 +22,7 @@ class _DatePickerExample1State extends State<DatePickerExample1> {
         DatePicker(
           value: _value,
           // Disable selecting dates after "today".
-          stateBuilder: (date) {
+          stateBuilder: (date, viewType) {
             if (date.isAfter(DateTime.now())) {
               return DateState.disabled;
             }
@@ -40,7 +40,7 @@ class _DatePickerExample1State extends State<DatePickerExample1> {
           value: _value,
           // Title shown at the top of the dialog variant.
           dialogTitle: const Text('Select Date'),
-          stateBuilder: (date) {
+          stateBuilder: (date, viewType) {
             if (date.isAfter(DateTime.now())) {
               return DateState.disabled;
             }
